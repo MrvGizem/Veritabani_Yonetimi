@@ -1,9 +1,9 @@
 // Veri Tabani Yonetimi - 13. Hafta
-// Rota ve sevkiyat laboratuvari: kurgusal egitim verileri.
-// Ayri, bos bir Neo4j veritabaninda calistirin.
-// Asagidaki tum kodu tek sorgu olarak calistirin.
-// MERGE sayesinde ayni kurulum tekrar calistirildiginda yeni kopyalar olusmaz.
 
+// Onceki laboratuvar verilerini temizlemek icin asagidaki komutu ayri olarak calistiriniz.
+// MATCH (n) DETACH DELETE n;
+
+// Rota ve sevkiyat
 // 1. Depolar
 MERGE (d1:Depo {depo_id: 'D01'})
 SET d1.sehir = 'Bursa'
