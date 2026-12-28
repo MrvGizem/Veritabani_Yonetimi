@@ -1,0 +1,74 @@
+// Başlangıçta bütün düğümleri silemke istersek aşağıdak komutu çalıştırabiliriz.
+// MATCH (n) DETACH DELETE n
+
+// 1. Müşteri düğümlerinin oluşturulması
+
+MERGE (m1:Musteri {musteri_id: 1})
+SET m1.ad = 'Ayşe',
+    m1.sehir = 'Bursa'
+
+MERGE (m2:Musteri {musteri_id: 2})
+SET m2.ad = 'Mehmet',
+    m2.sehir = 'İstanbul'
+
+MERGE (m3:Musteri {musteri_id: 3})
+SET m3.ad = 'Zeynep',
+    m3.sehir = 'Bursa'
+
+
+// 2. Ürün düğümlerinin oluşturulması
+
+MERGE (u1:Urun {urun_id: 'U101'})
+SET u1.ad = 'City X1',
+    u1.fiyat = 25000,
+    u1.stok = 12
+
+MERGE (u2:Urun {urun_id: 'U102'})
+SET u2.ad = 'Sport X2',
+    u2.fiyat = 35000,
+    u2.stok = 4
+
+MERGE (u3:Urun {urun_id: 'U103'})
+SET u3.ad = 'Sport X3',
+    u3.fiyat = 42000,
+    u3.stok = 3
+
+
+// 3. Kategori düğümlerinin oluşturulması
+
+MERGE (k1:Kategori {kategori_id: 1})
+SET k1.ad = 'Şehir'
+
+MERGE (k2:Kategori {kategori_id: 2})
+SET k2.ad = 'Performans'
+
+
+// 4. Müşteri ve ürün ilişkilerinin oluşturulması
+
+MERGE (m1)-[:SATIN_ALDI]->(u2)
+MERGE (m2)-[:SATIN_ALDI]->(u1)
+MERGE (m3)-[:SATIN_ALDI]->(u3)
+
+
+// 5. Ürün ve kategori ilişkilerinin oluşturulması
+
+MERGE (u1)-[:AIT]->(k1)
+MERGE (u2)-[:AIT]->(k2)
+MERGE (u3)-[:AIT]->(k2)
+
+RETURN *;
+
+// Aşağıdaki sorgular ayrı ayrı çalıştırılarak oluşturulan grafik veri tabanı kontrol edilecektir.
+//Düğüm sayılarının kontrolü (Toplam 8 düğüm olmalı)
+MATCH (n)
+RETURN labels(n) AS Etiket,
+       count(n) AS Dugum_Sayisi;
+
+// İlişki sayılarının kontrolü (Toplam 6 ilişki olmalı)
+MATCH ()-[r]->()
+RETURN type(r) AS Iliski_Turu,
+       count(r) AS Iliski_Sayisi;
+
+// Grafik veri tabanının görüntülenmesi
+MATCH (n)-[r]->(m)
+RETURN n, r, m;
