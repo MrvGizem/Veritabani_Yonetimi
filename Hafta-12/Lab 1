@@ -1,0 +1,25 @@
+MATCH (m:Musteri)-[r:SATIN_ALDI]->(u:Urun)
+
+WITH m,
+     SUM(r.adet * r.birim_fiyat) AS toplam_harcama,
+     SUM(r.adet) AS toplam_adet,
+     COUNT(DISTINCT u) AS urun_cesidi
+
+WHERE toplam_harcama >= 75000
+
+SET m.toplam_harcama = toplam_harcama,
+    m.toplam_adet = toplam_adet,
+    m.segment =
+        CASE
+            WHEN toplam_harcama >= 100000
+                THEN 'Premium'
+            ELSE 'Gold'
+        END
+
+RETURN m.ad AS musteri,
+       toplam_harcama,
+       toplam_adet,
+       urun_cesidi,
+       m.segment AS segment
+
+ORDER BY toplam_harcama DESC;

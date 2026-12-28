@@ -1,0 +1,120 @@
+// Aşağıdaki silme komutu veri tabanındaki bütün düğümleri ve ilişkileri siler.
+// MATCH (n) DETACH DELETE n;
+
+// 1. Müşteri düğümlerinin oluşturulması
+MERGE (m1:Musteri {musteri_id: 1})
+SET m1.ad = 'Ayşe',
+    m1.sehir = 'Bursa'
+
+MERGE (m2:Musteri {musteri_id: 2})
+SET m2.ad = 'Mehmet',
+    m2.sehir = 'İstanbul'
+
+MERGE (m3:Musteri {musteri_id: 3})
+SET m3.ad = 'Zeynep',
+    m3.sehir = 'Bursa'
+
+MERGE (m4:Musteri {musteri_id: 4})
+SET m4.ad = 'Ali',
+    m4.sehir = 'Ankara'
+
+MERGE (m5:Musteri {musteri_id: 5})
+SET m5.ad = 'Elif',
+    m5.sehir = 'Bursa'
+
+
+// 2. Ürün düğümlerinin oluşturulması
+MERGE (u1:Urun {urun_id: 'U101'})
+SET u1.ad = 'City X1',
+    u1.fiyat = 25000,
+    u1.stok = 12
+
+MERGE (u2:Urun {urun_id: 'U102'})
+SET u2.ad = 'Sport X2',
+    u2.fiyat = 35000,
+    u2.stok = 4
+
+MERGE (u3:Urun {urun_id: 'U103'})
+SET u3.ad = 'Sport X3',
+    u3.fiyat = 42000,
+    u3.stok = 3
+
+MERGE (u4:Urun {urun_id: 'U104'})
+SET u4.ad = 'City X4',
+    u4.fiyat = 28000,
+    u4.stok = 8
+
+MERGE (u5:Urun {urun_id: 'U105'})
+SET u5.ad = 'Mountain X5',
+    u5.fiyat = 45000,
+    u5.stok = 2
+
+MERGE (u6:Urun {urun_id: 'U106'})
+SET u6.ad = 'Mountain X6',
+    u6.fiyat = 50000,
+    u6.stok = 6
+
+
+// 3. Kategori düğümlerinin oluşturulması
+MERGE (k1:Kategori {kategori_id: 1})
+SET k1.ad = 'Şehir'
+
+MERGE (k2:Kategori {kategori_id: 2})
+SET k2.ad = 'Performans'
+
+MERGE (k3:Kategori {kategori_id: 3})
+SET k3.ad = 'Dağ'
+
+
+// 4. Satın alma ilişkilerinin oluşturulması
+MERGE (m1)-[r1:SATIN_ALDI]->(u2)
+SET r1.adet = 1, r1.birim_fiyat = 35000
+
+MERGE (m1)-[r2:SATIN_ALDI]->(u1)
+SET r2.adet = 2, r2.birim_fiyat = 25000
+
+MERGE (m2)-[r3:SATIN_ALDI]->(u1)
+SET r3.adet = 1, r3.birim_fiyat = 25000
+
+MERGE (m2)-[r4:SATIN_ALDI]->(u4)
+SET r4.adet = 1, r4.birim_fiyat = 28000
+
+MERGE (m3)-[r5:SATIN_ALDI]->(u3)
+SET r5.adet = 1, r5.birim_fiyat = 42000
+
+MERGE (m3)-[r6:SATIN_ALDI]->(u2)
+SET r6.adet = 2, r6.birim_fiyat = 35000
+
+MERGE (m4)-[r7:SATIN_ALDI]->(u5)
+SET r7.adet = 1, r7.birim_fiyat = 45000
+
+MERGE (m4)-[r8:SATIN_ALDI]->(u3)
+SET r8.adet = 1, r8.birim_fiyat = 42000
+
+MERGE (m5)-[r9:SATIN_ALDI]->(u4)
+SET r9.adet = 2, r9.birim_fiyat = 28000
+
+MERGE (m5)-[r10:SATIN_ALDI]->(u6)
+SET r10.adet = 1, r10.birim_fiyat = 50000
+
+
+// 5. Ürün ve kategori ilişkileri
+MERGE (u1)-[:AIT]->(k1)
+MERGE (u4)-[:AIT]->(k1)
+
+MERGE (u2)-[:AIT]->(k2)
+MERGE (u3)-[:AIT]->(k2)
+
+MERGE (u5)-[:AIT]->(k3)
+MERGE (u6)-[:AIT]->(k3)
+
+
+// 6. Müşteriler arasındaki tanışıklık ilişkileri
+MERGE (m1)-[:TANIR]->(m2)
+MERGE (m1)-[:TANIR]->(m3)
+MERGE (m2)-[:TANIR]->(m4)
+MERGE (m3)-[:TANIR]->(m4)
+MERGE (m4)-[:TANIR]->(m5)
+MERGE (m2)-[:TANIR]->(m3)
+
+RETURN 'Veri tabanı oluşturuldu' AS sonuc;

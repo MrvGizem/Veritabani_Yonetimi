@@ -1,0 +1,27 @@
+MATCH (k:Kategori)<-[:AIT]-(u:Urun)
+
+WITH k,
+     COUNT(u) AS urun_sayisi,
+     SUM(u.stok) AS toplam_stok,
+     AVG(u.fiyat) AS ortalama_fiyat,
+     SUM(u.stok * u.fiyat) AS stok_degeri
+
+WHERE toplam_stok < 15
+
+SET k.toplam_stok = toplam_stok,
+    k.stok_degeri = stok_degeri,
+    k.stok_durumu =
+        CASE
+            WHEN toplam_stok <= 7
+                THEN 'Kritik Stok'
+            ELSE 'Düşük Stok'
+        END
+
+RETURN k.ad AS kategori,
+       urun_sayisi,
+       toplam_stok,
+       ortalama_fiyat,
+       stok_degeri,
+       k.stok_durumu AS stok_durumu
+
+ORDER BY toplam_stok ASC;

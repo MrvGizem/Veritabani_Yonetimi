@@ -1,0 +1,23 @@
+MATCH (m1:Musteri {ad: 'Ayşe'}),
+      (m2:Musteri {ad: 'Elif'})
+
+MATCH p = shortestPath(
+    (m1)-[:TANIR*1..5]->(m2)
+)
+
+RETURN m1.ad AS baslangic,
+       m2.ad AS hedef,
+       length(p) AS baglanti_sayisi,
+       [n IN nodes(p) | n.ad] AS en_kisa_yol;
+
+//
+
+MATCH (m1:Musteri {ad: 'Ayşe'}),
+      (m2:Musteri {ad: 'Elif'})
+
+MATCH p = allShortestPaths(
+    (m1)-[:TANIR*1..5]->(m2)
+)
+
+RETURN length(p) AS baglanti_sayisi,
+       [n IN nodes(p) | n.ad] AS en_kisa_yol;

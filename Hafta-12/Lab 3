@@ -1,0 +1,24 @@
+MATCH (m:Musteri {ad: 'Ayşe'})
+      -[:SATIN_ALDI]->(ortak:Urun)
+      <-[:SATIN_ALDI]-(diger:Musteri)
+
+WHERE m <> diger
+
+WITH DISTINCT m, diger
+
+MATCH (diger)-[:SATIN_ALDI]->(oneri:Urun)
+      -[:AIT]->(k:Kategori)
+
+WHERE NOT EXISTS {
+    MATCH (m)-[:SATIN_ALDI]->(oneri)
+}
+
+WITH oneri, k,
+     COUNT(DISTINCT diger) AS musteri_sayisi
+
+RETURN oneri.ad AS onerilen_urun,
+       k.ad AS kategori,
+       oneri.fiyat AS fiyat,
+       musteri_sayisi
+
+ORDER BY musteri_sayisi DESC, fiyat ASC;

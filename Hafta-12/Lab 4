@@ -1,0 +1,12 @@
+MATCH p = (m:Musteri {ad: 'Ayşe'})
+          -[:TANIR*1..3]->(diger:Musteri)
+
+WITH diger, p,
+     length(p) AS baglanti_sayisi
+
+RETURN diger.ad AS ulasilan_musteri,
+       baglanti_sayisi,
+       [n IN nodes(p) | n.ad] AS izlenen_yol
+
+ORDER BY baglanti_sayisi ASC,
+         ulasilan_musteri ASC;
